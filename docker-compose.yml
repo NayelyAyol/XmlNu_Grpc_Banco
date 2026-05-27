@@ -1,0 +1,33 @@
+version: '3.8'
+
+services:
+  # El servidor dueño de los datos y las transacciones
+  xmlrpc_banco:
+    build:
+      context: ./XMLRPC
+      dockerfile: Dockerfile
+    container_name: xmlrpc_nucleo # Nombre en la red de Docker
+    ports:
+      - "6000:9000" # Puerto 4001 en tu PC real
+    networks:
+      - red-bancaria
+    volumes:
+      - reportes-banco:/app/reportes # Volumen para auditoría
+
+  # El servidor gRPC que sirve como puente de lectura
+  grpc_banco:
+    build:
+      context: ./GRPC
+      dockerfile: Dockerfile
+    container_name: grpc_banco
+    ports:
+      - "6001:5000" # Puerto 4000 en tu PC real
+    networks:
+      - red-bancaria
+
+networks:
+  red-bancaria:
+    driver: bridge
+
+volumes:
+  reportes-banco:

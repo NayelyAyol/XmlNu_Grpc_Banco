@@ -1,0 +1,26 @@
+syntax = "proto3";
+
+service BancoConsultas {
+    // Operación para buscar una cuenta por su número
+    rpc BuscarCuenta(SolicitudCuenta) returns (RespuestaCuenta);
+    // Operación para listar todas las cuentas existentes
+    rpc ListarCuentas(VacioBancario) returns (RespuestaLista);
+}
+
+message VacioBancario {}
+
+message SolicitudCuenta {
+    string numero_cuenta = 1;
+}
+
+message RespuestaCuenta {
+    bool exito = 1;
+    string mensaje = 2;
+    string numero_cuenta = 3;
+    string titular = 4;
+    float saldo = 5;
+}
+
+message RespuestaLista {
+    repeated RespuestaCuenta cuentas = 1; // Lista de cuentas
+}
